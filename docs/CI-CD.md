@@ -7,7 +7,7 @@ Node.js 24와 pnpm 11.25.0으로 설치, 빌드, 검사를 순차 실행합니�
 
 - PR과 `main` push만 자동 실행해 기능 브랜치 push의 중복 검증을 피합니다.
 - PR 최신 실행을 남기고, 수동 실행은 `run_id`로 분리합니다.
-- 토큰은 `contents: read`, checkout의 `persist-credentials: false`를 사용합니다.
+- 빌드 작업의 토큰은 `contents: read`, checkout의 `persist-credentials: false`를 사용합니다.
 - pnpm/action-setup의 lockfile 기반 다운로드 캐시만 사용합니다. 내부 공유 볼륨은 사용하지 않습니다.
 - frozen install과 검사는 캐시 적중 여부와 관계없이 실행합니다. 테스트 동시성은 1입니다.
 - 액션은 major 태그, 앱 의존성은 lockfile과 정확한 패키지 버전으로 관리합니다.
@@ -51,12 +51,13 @@ PIP의 두 패키지는 같은 그룹으로 갱신해 버전을 함께 검토합
 기존 Release를 덮어쓰거나 기존 태그를 이동하지 않습니다. 부분 업로드 실패는
 기존 자산을 먼저 대조하고 복구 방법을 정합니다. 동일 태그의 재실행은 기존 Release가 있으면 실패합니다.
 
-## 정적 호스팅과 운영 활성화
+## GitHub Pages 운영 배포
 
-일반 정적 호스팅에서는 검증한 `dist/`를 배포합니다. HTTPS, 올바른 `siteUrl`, MIME type과
-캐시 정책을 호스팅 환경에서 설정합니다. 저장소 공개 전환이나 Release 발행이 사이트를 자동 배포하지는 않습니다.
+`main` 푸시와 `main`에서 수동 실행한 CI는 검사를 통과한 `dist/`를 Pages 아티팩트로 업로드합니다.
+이어 `deploy` 작업이 `github-pages` 환경에서 같은 파일을 [명함 사이트](https://namecard.whitekiwi.link/)에 게시합니다.
+이 작업에만 `pages: write`와 `id-token: write` 권한을 부여합니다.
+PR은 검증만 수행하고 태그 릴리스는 다운로드용 파일을 게시합니다.
 
-실제 Namecard 운영은 별도 infra 런북의 고정 publisher와 원자 교체 절차를 따릅니다.
-CI에는 운영 자격증명이나 Kubernetes 접근권한을 주지 않습니다.
-이전 public tree를 보존하는 staging sibling 재실행은 rollback이므로 무작정 재시도하지 않습니다.
-운영 DNS/TLS/ingress·서버 자원과 배포 수락 기록은 infra가 관리합니다.
+배포 실패 시 CI의 `check`와 `deploy` 로그를 확인합니다.
+콘텐츠를 되돌리려면 변경을 취소하는 PR을 `main`에 병합합니다.
+Pages 설정에서 사용자 지정 도메인과 HTTPS를 관리합니다. DNS는 별도 인프라에서 관리합니다.

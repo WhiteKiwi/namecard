@@ -98,7 +98,9 @@ URL query와 referrer를 넣지 않습니다. 분석을 끄려면 `gaMeasurement
 공개 저장소의 PR과 `main`은 GitHub-hosted Ubuntu에서 frozen install → build → check를 실행합니다.
 `v*` 태그는 `main`에 포함된 소스와 패키지 버전이 일치할 때만 검증된 정적 파일,
 파일별 manifest, SHA-256 체크섬을 GitHub Release에 게시합니다.
-운영 사이트 활성화는 별도 단계입니다. [CI와 릴리스 안내](docs/CI-CD.md)에서 확인하세요.
+`main`에 푸시하거나 `main`에서 CI를 수동 실행하면 검증을 통과한 `dist/`를
+[운영 사이트](https://namecard.whitekiwi.link/)에 GitHub Pages로 배포합니다.
+PR과 태그 발행은 운영 사이트를 변경하지 않습니다. [CI와 릴리스 안내](docs/CI-CD.md)에서 확인하세요.
 
 ## 출처와 사용 범위
 
@@ -111,7 +113,3 @@ Toss 로고·상표와 명함 자산은 별도 권리 범위이며, 앱과 PIP�
 [PIP](https://github.com/WhiteKiwi/kiwi-design-system) ·
 [Toss 브랜드 리소스와 사용 규정](https://brand.toss.im/) ·
 [자산별 출처](docs/ASSETS.md) · [보안 제보](SECURITY.md)
-
-## 배포
-
-main에 푸시하거나 main에서 CI를 수동 실행하면 빌드와 검증을 통과한 dist를 GitHub Pages에 배포합니다. 운영 주소는 https://namecard.whitekiwi.link/ 입니다. PR에서는 배포하지 않습니다.
