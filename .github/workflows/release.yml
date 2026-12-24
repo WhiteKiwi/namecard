@@ -20,7 +20,7 @@ jobs:
     env:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
           persist-credentials: false
@@ -29,7 +29,7 @@ jobs:
       - name: Require release source on main
         run: git merge-base --is-ancestor HEAD origin/main
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           package-manager-cache: false
@@ -37,7 +37,7 @@ jobs:
       - name: Require matching package version
         run: node -e 'const v=require("./package.json").version; if(process.env.RELEASE_TAG!=="v"+v) throw Error("Release tag/version mismatch")'
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           cache: true
 
@@ -54,7 +54,7 @@ jobs:
         run: pnpm release:pack
 
       - name: Transfer candidate to publisher
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: release-candidate
           path: |
@@ -75,7 +75,7 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       # No checkout or dependency scripts in the job holding the write token.
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: release-candidate
           path: release
@@ -85,7 +85,7 @@ jobs:
         run: sha256sum --check SHA256SUMS
 
       - name: Publish immutable candidate
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('node:fs');
