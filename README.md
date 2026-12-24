@@ -111,3 +111,7 @@ Toss 로고·상표와 명함 자산은 별도 권리 범위이며, 앱과 PIP�
 [PIP](https://github.com/WhiteKiwi/kiwi-design-system) ·
 [Toss 브랜드 리소스와 사용 규정](https://brand.toss.im/) ·
 [자산별 출처](docs/ASSETS.md) · [보안 제보](SECURITY.md)
+
+## 배포
+
+main에 푸시하거나 main에서 CI를 수동 실행하면 빌드와 검증을 통과한 dist를 GitHub Pages에 배포합니다. 운영 주소는 https://namecard.whitekiwi.link/ 입니다. PR에서는 배포하지 않습니다.
