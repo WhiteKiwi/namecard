@@ -2,19 +2,7 @@ const config = window.NAMECARD_CONFIG;
 const $ = id => document.getElementById(id);
 const canonical = new URL(config.siteUrl).origin + '/';
 let back = false, toastTimer;
-const gaReady = location.origin === new URL(canonical).origin && /^G-[A-Z0-9]+$/.test(config.gaMeasurementId);
-if (gaReady) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ window.dataLayer.push(arguments); };
-  // Apply before tag initialization, including any automatically configured destination.
-  gtag('set',{send_page_view:false,page_location:canonical,page_title:'Digital namecard',page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false});
-  gtag('js',new Date());
-  // Keep query strings, referrer parameters and contact values out of page metadata.
-  gtag('config',config.gaMeasurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:canonical,page_title:'Digital namecard',page_referrer:''});
-  gtag('event','page_view',{page_location:canonical,page_title:'Digital namecard',page_referrer:''});
-  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(config.gaMeasurementId);document.head.append(script);
-}
-function track(event,params={}) { if(gaReady) window.gtag('event',event,{...params,page_location:canonical,page_title:'Digital namecard',page_referrer:''}); }
+function track(event,params={}) { window.trackNamecard?.(event,params); }
 function toast(message) { clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600); }
 function setSide(value) {
   back=value;$('large-dialog').classList.toggle('detail-back',back);$('flip-card').classList.toggle('is-back',back);
