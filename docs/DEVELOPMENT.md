@@ -52,7 +52,7 @@ SHARP_MODULE=/absolute/path/to/sharp node scripts/artwork.mjs
 ## 분석 설정
 
 `gaMeasurementId: ""`이면 GA4가 꺼집니다. 값이 있어도 브라우저 origin과 `siteUrl`이
-일치해야 태그를 로드합니다. `config.json`과 측정 ID는 정적 클라이언트에 전달되는 공개 데이터입니다.
+일치하고 방문자가 하단 개인정보 및 방문 분석 설정에서 명시적으로 허용해야 태그를 로드합니다. 기본 거부 및 철회 시 태그 차단(이미 로드된 경우 새로고침)을 적용합니다. Google 기본 consent mode를 사용하며 광고 동의는 항상 거부합니다. `config.json`과 측정 ID는 정적 클라이언트에 전달되는 공개 데이터입니다.
 서버 비밀키나 서비스 계정 자격증명을 넣지 마세요.
 
 전송하는 동작은 페이지 조회, 명함 조회·확대·다운로드, 연락처 저장·복사,
